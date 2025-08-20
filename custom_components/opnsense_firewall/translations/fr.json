@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "OPNsense Firewall",
+        "description": "Configurez votre connexion au pare-feu OPNsense",
+        "data": {
+          "host": "Hôte",
+          "username": "Nom d'utilisateur (Clé API)",
+          "password": "Mot de passe (Secret API)",
+          "verify_ssl": "Vérifier le certificat SSL"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de se connecter à OPNsense. Veuillez vérifier votre hôte et votre connexion réseau.",
+      "invalid_auth": "Authentification invalide. Veuillez vérifier votre clé API et votre secret.",
+      "unknown": "Une erreur inattendue s'est produite. Veuillez consulter les journaux pour plus de détails."
+    },
+    "abort": {
+      "already_configured": "L'appareil est déjà configuré"
+    }
+  }
+}
