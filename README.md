@@ -50,6 +50,7 @@ A Home Assistant custom integration to manage OPNsense firewall rules as switch 
 2. Search for "OPNsense Firewall"
 3. Enter your OPNsense details:
    - **Host**: Your OPNsense IP/hostname (e.g., `192.168.1.1` or `firewall.local`)
+   - **Port** (optional): Port of the OPNsense web GUI/API (e.g., `8443`). Leave empty to use the default (443 for HTTPS, 80 for HTTP). A port given directly in the host (e.g., `firewall.local:8443`) takes precedence
    - **Username**: API key from OPNsense
    - **Password**: API secret from OPNsense  
    - **Verify SSL**: Enable if using valid SSL certificates

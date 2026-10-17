@@ -5,7 +5,7 @@ from datetime import timedelta
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
-from .const import DOMAIN, DEFAULT_UPDATE_INTERVAL
+from .const import DOMAIN, DEFAULT_UPDATE_INTERVAL, CONF_PORT
 from .opnsense_api import OPNsenseAPI
 from .firewall_interface import FirewallInterface
 
@@ -23,6 +23,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         password=entry.data["password"],
         verify_ssl=entry.data.get("verify_ssl", True),
         hass=hass,
+        port=entry.data.get(CONF_PORT),
     )
     
     coordinator = DataUpdateCoordinator(

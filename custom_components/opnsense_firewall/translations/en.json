@@ -6,6 +6,7 @@
         "description": "Configure your OPNsense firewall connection",
         "data": {
           "host": "Host",
+          "port": "Port (optional, defaults to 443 for HTTPS / 80 for HTTP)",
           "username": "Username (API Key)",
           "password": "Password (API Secret)",
           "verify_ssl": "Verify SSL certificate"

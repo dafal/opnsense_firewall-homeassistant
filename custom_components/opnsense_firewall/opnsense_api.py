@@ -2,19 +2,36 @@
 from __future__ import annotations
 import asyncio
 import logging
-from typing import Dict, Any
+from typing import Dict, Any, Optional
+from urllib.parse import urlsplit, urlunsplit
 from pyopnsense.firewall import FirewallClient
 from .firewall_interface import FirewallInterface
 from .models import FirewallRule, parse_rules_dict
 
 _LOGGER = logging.getLogger(__name__)
 
+DEFAULT_PORTS = {"http": 80, "https": 443}
+
+
+def build_url(host: str, port: Optional[int] = None) -> str:
+    """Build the OPNsense URL from a host and an optional port.
+
+    A port already present in the host takes precedence over the port argument.
+    The scheme's default port is omitted from the resulting URL.
+    """
+    host = host.strip()
+    if not host.startswith("http://") and not host.startswith("https://"):
+        host = "https://" + host
+    parts = urlsplit(host.rstrip("/"))
+    netloc = parts.netloc
+    if port and parts.port is None and DEFAULT_PORTS.get(parts.scheme) != port:
+        netloc = f"{netloc}:{port}"
+    return urlunsplit((parts.scheme, netloc, parts.path, "", ""))
+
+
 class OPNsenseAPI(FirewallInterface):
-    def __init__(self, host: str, username: str, password: str, verify_ssl: bool, hass):
-        host = host.strip()
-        if not host.startswith("http://") and not host.startswith("https://"):
-            host = "https://" + host
-        base_url = f"{host.rstrip('/')}/api"
+    def __init__(self, host: str, username: str, password: str, verify_ssl: bool, hass, port: Optional[int] = None):
+        base_url = f"{build_url(host, port)}/api"
         
         self._firewall_client = FirewallClient(
             api_key=username,

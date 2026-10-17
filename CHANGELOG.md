@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-10-17
+
+### Added
+- Optional port field in the configuration flow for OPNsense instances not listening on the default port
+- Duplicate detection: the same OPNsense URL can no longer be configured twice
+
+### Changed
+- Entry title and log messages now show the full URL, including the port
+
 ## [1.0.1] - 2025-08-20
 
 ### Added

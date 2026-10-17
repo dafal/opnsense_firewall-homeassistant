@@ -6,6 +6,7 @@
         "description": "Configurez votre connexion au pare-feu OPNsense",
         "data": {
           "host": "Hôte",
+          "port": "Port (optionnel, 443 par défaut en HTTPS / 80 en HTTP)",
           "username": "Nom d'utilisateur (Clé API)",
           "password": "Mot de passe (Secret API)",
           "verify_ssl": "Vérifier le certificat SSL"
